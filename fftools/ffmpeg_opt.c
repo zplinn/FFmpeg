@@ -644,6 +644,8 @@ static int opt_map(void *optctx, const char *opt, const char *arg)
             /* disable some already defined maps */
             for (i = 0; i < o->nb_stream_maps; i++) {
                 m = &o->stream_maps[i];
+                if (m->stream_index < 0)
+                    continue;
                 if (file_idx == m->file_index &&
                     stream_specifier_match(&ss,
                                            input_files[m->file_index]->ctx,
