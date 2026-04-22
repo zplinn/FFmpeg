@@ -127,7 +127,7 @@ void ff_copyPlane(const uint8_t *src, int srcStride,
                   uint8_t *dst, int dstStride)
 {
     dst += dstStride * srcSliceY;
-    if (dstStride == srcStride && srcStride > 0) {
+    if (dstStride == srcStride && srcStride > 0 && srcStride == width) {
         memcpy(dst, src, srcSliceH * dstStride);
     } else {
         int i;
