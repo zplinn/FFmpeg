@@ -212,7 +212,7 @@ static int aac_parse_packet(AVFormatContext *ctx, PayloadContext *data,
         return 1;
     }
 
-    if (rtp_parse_mp4_au(data, buf, len)) {
+    if (rtp_parse_mp4_au(data, buf, len) || data->nb_au_headers < 1) {
         av_log(ctx, AV_LOG_ERROR, "Error parsing AU headers\n");
         return -1;
     }
