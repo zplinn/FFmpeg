@@ -1201,7 +1201,7 @@ static int rtmp_calc_swfhash(URLContext *s)
     if ((ret = ffurl_read_complete(stream, in_data, in_size)) < 0)
         goto fail;
 
-    if (in_size < 3) {
+    if (in_size < 8) {
         ret = AVERROR_INVALIDDATA;
         goto fail;
     }
