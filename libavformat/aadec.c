@@ -218,7 +218,8 @@ static int aa_read_header(AVFormatContext *s)
         if (chapter_size == 0 || avio_feof(pb))
             break;
         chapter_pos -= start + CHAPTER_HEADER_SIZE * chapter_idx;
-        avio_skip(pb, 4 + chapter_size);
+        if (chapter_size > INT64_MAX - 4 || avio_skip(pb, (int64_t)chapter_size + 4) < 0)
+            return AVERROR_INVALIDDATA;
         if (!avpriv_new_chapter(s, chapter_idx, st->time_base,
                                 chapter_pos * TIMEPREC,
                                 (chapter_pos + chapter_size) * TIMEPREC, NULL))
