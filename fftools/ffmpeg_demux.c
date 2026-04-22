@@ -1799,7 +1799,7 @@ static int istg_parse_tile_grid(const OptionsContext *o, Demuxer *d, InputStream
     const char *apply_cropping = NULL;
     int  ret;
 
-    if (tg->nb_tiles == 1)
+    if (tg->nb_tiles < 2)
         return 0;
 
     memset(&opts, 0, sizeof(opts));
