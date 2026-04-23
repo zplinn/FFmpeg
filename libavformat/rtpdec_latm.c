@@ -77,7 +77,7 @@ static int latm_parse_packet(AVFormatContext *ctx, PayloadContext *data,
         if (val != 0xff)
             break;
     }
-    if (data->pos + cur_len > data->len) {
+    if (cur_len < 0 || cur_len > data->len - data->pos) {
         av_log(ctx, AV_LOG_ERROR, "Malformed LATM packet\n");
         return AVERROR(EIO);
     }
