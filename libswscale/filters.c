@@ -225,10 +225,13 @@ int ff_sws_filter_generate(void *log, const SwsFilterParams *params,
     if (fun.radius < 0.0) /* tunable width kernels like lanczos */
         fun.radius = fun.params[0];
 
+    /* Guard against zero-sized source (e.g. interlaced 1-pixel field) */
+    if (params->src_size < 1)
+        return AVERROR(EINVAL);
+
     const double radius = filter_radius(&fun) * stretch;
     int filter_size = ceil(radius * 2.0);
     filter_size = FFMIN(filter_size, params->src_size);
-    av_assert0(filter_size >= 1);
     if (filter_size > SWS_FILTER_SIZE_MAX)
         return AVERROR(ENOTSUP);
 
