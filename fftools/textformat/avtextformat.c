@@ -252,6 +252,11 @@ void avtext_print_section_header(AVTextFormatContext *tctx, const void *data, in
         return;
     }
 
+    if (tctx->level + 1 >= SECTION_MAX_NB_LEVELS) {
+        av_log(tctx, AV_LOG_ERROR, "Section nesting level would exceed maximum (%d)\n", SECTION_MAX_NB_LEVELS);
+        return;
+    }
+
     tctx->level++;
     av_assert0(tctx->level < SECTION_MAX_NB_LEVELS);
 

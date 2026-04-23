@@ -109,7 +109,7 @@ typedef struct AVTextFormatter {
     int flags;                  ///< a combination or AV_TEXTFORMAT__FLAG_*
 } AVTextFormatter;
 
-#define SECTION_MAX_NB_LEVELS    12
+#define SECTION_MAX_NB_LEVELS    16
 #define SECTION_MAX_NB_SECTIONS 100
 
 typedef struct AVTextFormatOptions {
