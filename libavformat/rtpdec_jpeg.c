@@ -275,6 +275,13 @@ static int jpeg_parse_packet(AVFormatContext *ctx, PayloadContext *jpeg,
             if (precision)
                 av_log(ctx, AV_LOG_WARNING, "Only 8-bit precision is supported.\n");
 
+            if (qtable_len > 0 && (qtable_len > 4 * 64 || qtable_len % 64)) {
+                av_log(ctx, AV_LOG_ERROR,
+                       "Invalid RTP/JPG packet. Invalid qtable length %d.\n",
+                       qtable_len);
+                return AVERROR_INVALIDDATA;
+            }
+
             if (qtable_len > 0) {
                 if (len < qtable_len) {
                     av_log(ctx, AV_LOG_ERROR, "Too short RTP/JPEG packet.\n");
